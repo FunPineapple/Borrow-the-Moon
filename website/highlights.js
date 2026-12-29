@@ -8,8 +8,9 @@
   const announcement = root.querySelector('[role="status"]')
   const hero = document.querySelector('main')
   const photos = [...hero.querySelectorAll('[data-photo]')]
-  const cover = hero.querySelector('picture.scene img')
-  const play = hero.querySelector('a[href="../"]')
+  const scene = hero.querySelector('picture.scene')
+  const cover = scene.querySelector('img')
+  const play = hero.querySelector('[data-play]')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const still = () => reduced.matches || Boolean(navigator.connection?.saveData)
   const duration = 7200
@@ -141,9 +142,30 @@
   }
   root.classList.add('interactive')
   schedule()
-  const first = cover.decode ? cover.decode().catch(() => {}) : Promise.resolve()
-  first.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-    painted = true
-    schedule()
-  })))
+  // The moon halo and lantern belong to the selected photograph. A rotated
+  // screen can request a new source while the previous decode is in flight.
+  let revision = 0
+  async function lightCover() {
+    const current = ++revision
+    scene.classList.remove('lit')
+    if (!cover.complete) return
+    const source = cover.currentSrc
+    let decoded = cover.naturalWidth > 0
+    if (decoded && cover.decode) {
+      try { await cover.decode() } catch { decoded = false }
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (current !== revision || !cover.complete || source !== cover.currentSrc) return
+      scene.classList.toggle('lit', decoded)
+      // A missing cover should still let the other photographs play.
+      if (!painted) {
+        painted = true
+        schedule()
+      }
+    }))
+  }
+  cover.addEventListener('load', lightCover)
+  cover.addEventListener('error', lightCover)
+  matchMedia(scene.querySelector('source').media).addEventListener('change', lightCover)
+  lightCover()
 })()

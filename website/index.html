@@ -28,7 +28,7 @@
       transform: translateX(-31%);
     }
     img { display: block; width: 100%; height: 100%; object-fit: cover }
-    .scene::before, .scene::after {
+    .scene.lit::before, .scene.lit::after {
       content: '';
       position: absolute;
       translate: -50% -50%;
@@ -281,7 +281,7 @@
       </svg>
     </h1>
     <p>The road home is under the sea.</p>
-    <a href="../" aria-label="Play Borrow the Moon"><span class="bevel" aria-hidden="true"></span>Play
+    <a data-play href="../" aria-label="Play Borrow the Moon"><span class="bevel" aria-hidden="true"></span>Play
       <svg viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="M0 9H36M26 1Q30 7 36 9Q30 11 26 17"/>
       </svg>

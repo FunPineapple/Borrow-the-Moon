@@ -6,7 +6,7 @@ The same WebGL 2 game runs from ordinary static files or from one self-contained
 | --- | --- |
 | `Borrow-the-Moon.html` | Extract the file first if it is in a ZIP. Double-click it or choose **Open file** in a browser. You may move or rename it. |
 | `dist/` | Place the complete directory on an HTTP or HTTPS static host. Keep the trailing slash if you use a subdirectory. |
-| `dist-pages/` | Put its contents at the root of a Cloudflare Pages site. The game opens at `/`. If included, the separate introduction lives at `/about/`. |
+| `dist-pages/` | Put its contents at the root of a Cloudflare Pages site. By default the game opens at `/` and the optional introduction lives at `/about/`. |
 
 ## Build from source
 
@@ -28,7 +28,7 @@ Ship the complete site with `LICENSES.txt`, `Borrow-the-Moon-source.zip` and `Bo
 
 Check [the source list](../tools/source-files.json) and [GPL version 3](../LICENSE) before redistribution. Mark modifications and dates, keep the license and notices, and provide access to the corresponding source at no extra charge for as long as the game is offered. Rebuild the downloads with each change. If you supply a separate introduction, retain and offer its editable contents as well.
 
-To stage an existing, tested `dist/` directly, run `node tools/stage-pages.mjs`. Pass a new folder as the first argument to preserve previous releases. For example, `node tools/stage-pages.mjs site-2 --about=welcome` also includes an optional introduction from `welcome/index.html`. Its Play links must lead to `../`. Use the same arguments plus `--check` to verify an existing folder.
+To stage an existing, tested `dist/` directly, run `node tools/stage-pages.mjs`. Pass a new folder as the first argument to preserve previous releases. For example, `node tools/stage-pages.mjs site-2 --about=welcome` includes an introduction from `welcome/index.html`. Its Play links must lead to `../`. Add `--landing-first` to open the introduction at `/` and route Play to `/play/`. Use the same arguments plus `--check` to verify an existing folder.
 
 Keep the introduction's linked stylesheets and scripts beside its index. Place pictures and video under `media/`. Use quoted local paths, including for deferred sources and posters. The staging tool checks HTML references, CSS image URLs and literal asset paths in scripts. Leave out unused exports. The courtyard loop uses a silent MP4, a matching poster and a GIF fallback. The page loads these separately from the game.
 

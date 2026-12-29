@@ -16,7 +16,18 @@ export function introductionFile(path) {
     [style, script, image, movie].some(pattern => pattern.test(path))
 }
 
-export function checkIntroduction(files) {
+export function stageIntroduction(files, landingFirst) {
+  checkIntroduction(files)
+  if (!landingFirst) return files
+  const routed = new Map(files)
+  const html = files.get('index.html').toString().replace(
+    /(<a\b[^>]*?\shref\s*=\s*)(["'])\.\.\/\2/gi, '$1$2./play/$2')
+  routed.set('index.html', Buffer.from(html))
+  checkIntroduction(routed, './play/')
+  return routed
+}
+
+export function checkIntroduction(files, destination = '../') {
   const used = new Set()
   function need(url, ...types) {
     const file = local(url)
@@ -32,7 +43,7 @@ export function checkIntroduction(files) {
     const href = attr(tag, 'href')
     const label = attr(tag, 'aria-label') || body.replace(/<[^>]*>/g, ' ').trim()
     if (/^play(?:\s+(?:borrow the moon|again))?$/i.test(label)) {
-      assert(href === '../', 'Play must lead to ../')
+      assert(href === destination, 'Play must lead to ' + destination)
       play = true
     } else if (href === repository) {
       // The source link opens on request only. Every resource used on
@@ -41,7 +52,7 @@ export function checkIntroduction(files) {
       assert(attr(tag, 'target') === '_blank' && rel.has('noopener') && rel.has('noreferrer') && !rel.has('opener'),
         'Open the repository in a separate tab with noopener and noreferrer')
       assert(/\bgithub\b/i.test(label), 'Give the GitHub link an accessible name')
-    } else if (!href?.startsWith('#') && href !== '../') need(href, image, movie)
+    } else if (!href?.startsWith('#') && href !== destination) need(href, image, movie)
   }
   assert(play, 'The introduction needs a Play link back to the game')
   for (const [, tag, body] of doc.matchAll(/(<video\b[^>]*>)([\s\S]*?)<\/video>/gi)) {

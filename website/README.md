@@ -1,6 +1,6 @@
 # The optional introduction
 
-The game plays directly at the site root. The introduction at `/about/` adds a gallery, a short film about the tide and a timeline of the game's development. Play leads to the game. The GitHub mark at the top opens the [project repository](https://github.com/FunPineapple/Borrow-The-Moon) in a new tab.
+By default the game plays at the site root and the introduction lives at `/about/`. The ChatGPT Site opens with the introduction at `/` and keeps the game under `/play/`. Both layouts include a gallery, a short film about the tide and a timeline of the game's development. The GitHub mark at the top opens the [project repository](https://github.com/FunPineapple/Borrow-The-Moon) in a new tab.
 
 ## Restore the media
 
@@ -40,7 +40,14 @@ Follow the [game build instructions](../README.md) to prepare `dist/`. Then run
 node tools/stage-pages.mjs dist-pages --about=.cache/about
 ```
 
-This prepares a local `dist-pages/` folder. Use a fresh destination for changed builds. The staged article contains the editable HTML, CSS, JavaScript and timeline data alongside its media. The standalone game runs independently.
+This prepares a local `dist-pages/` folder. To reproduce the landing-first layout, run the following commands from the same repository root after restoring the media and building the game.
+
+```sh
+node tools/stage-pages.mjs .cache/landing --about=.cache/about --landing-first
+node tools/stage-pages.mjs .cache/landing --about=.cache/about --landing-first --check
+```
+
+Serve the contents of `.cache/landing/` as the static site root. The staging tool updates the Play links and cache paths. Use a fresh destination for changed builds. The staged article contains the editable HTML, CSS, JavaScript and timeline data alongside its media. The standalone game runs independently.
 
 ## Credits
 

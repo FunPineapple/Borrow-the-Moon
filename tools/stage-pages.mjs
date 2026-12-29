@@ -1,23 +1,27 @@
 // Prepare a static Cloudflare Pages root from dist/. No deployment or uploads.
-// node tools/stage-pages.mjs [target-folder] [--about=folder] [--check]
+// node tools/stage-pages.mjs [target-folder] [--about=folder] [--landing-first] [--check]
 import assert from 'node:assert/strict'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { snapshot } from './qa-snapshot.mjs'
-import { introductionFile, checkIntroduction } from './pages-intro.mjs'
+import { introductionFile, stageIntroduction } from './pages-intro.mjs'
 import { DOWNLOADS } from './downloads.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { values, positionals } = parseArgs({
-  options: { about: { type: 'string' }, check: { type: 'boolean' } },
+  options: { about: { type: 'string' }, 'landing-first': { type: 'boolean' }, check: { type: 'boolean' } },
   allowPositionals: true,
 })
 assert(positionals.length <= 1, 'Expected a single output directory')
 const dist = join(root, 'dist')
 const output = positionals.length ? resolve(positionals[0]) : join(root, 'dist-pages')
 const about = values.about && resolve(values.about)
+const landingFirst = values['landing-first']
+assert(!landingFirst || about, 'Provide --about with --landing-first')
+const gameRoot = landingFirst ? 'play/' : ''
+const introRoot = landingFirst ? '' : 'about/'
 for (const source of [dist, about].filter(Boolean)) {
   assert(output !== source && !output.startsWith(source + sep), 'Keep the output outside its sources')
 }
@@ -47,11 +51,11 @@ const game = collect(dist, name => hashed.test(name) || DOWNLOADS.includes(name)
 for (const file of ['index.html', 'THIRD-PARTY-LICENSES.md', 'sky/NOTICE.txt', ...DOWNLOADS]) {
   assert(game.has(file), 'Missing ' + file)
 }
-const pages = new Map(game)
+const pages = new Map()
+for (const [name, data] of game) pages.set(gameRoot + name, data)
 if (about) {
-  const extra = collect(about, introductionFile)
-  checkIntroduction(extra)
-  for (const [name, data] of extra) pages.set('about/' + name, data)
+  const extra = stageIntroduction(collect(about, introductionFile), landingFirst)
+  for (const [name, data] of extra) pages.set(introRoot + name, data)
 }
 
 // Cache only URLs present in this release. A missing script must get a real
@@ -59,7 +63,7 @@ if (about) {
 const rules = [...game.keys()].filter(name => hashed.test(name)).sort()
 assert(rules.some(k => k.endsWith('.js')) && rules.length <= 100, 'Check generated asset names')
 pages.set('_headers', Buffer.from(rules.map(name =>
-  '/' + name + '\n  Cache-Control: public, max-age=31536000, immutable\n').join('\n')))
+  '/' + gameRoot + name + '\n  Cache-Control: public, max-age=31536000, immutable\n').join('\n')))
 pages.set('404.html', Buffer.from(`<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
