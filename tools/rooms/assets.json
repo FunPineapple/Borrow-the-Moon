@@ -1,0 +1,72 @@
+[
+  {
+    "id": 23,
+    "back": "../../room-output/weigh-base.png",
+    "front": "../../room-output/weigh-mid.png"
+  },
+  {
+    "id": 21,
+    "back": "../../room-output/cord-base.png",
+    "front": "../../room-output/cord-mid.png"
+  },
+  {
+    "id": 12,
+    "back": "../../room-output/supper-base.png",
+    "front": "../../room-output/supper-mid.png"
+  },
+  {
+    "id": 20,
+    "back": "../../room-output/thread-base.png",
+    "front": "../../room-output/thread-mid.png"
+  },
+  {
+    "id": 13,
+    "back": "../../room-output/reader-base.png",
+    "front": "../../room-output/reader-mid.png"
+  },
+  {
+    "id": 31,
+    "back": "../../room-output/loft-base.png",
+    "front": "../../room-output/loft-mid.png"
+  },
+  {
+    "id": 65,
+    "back": "../../room-output/botany-base.png",
+    "front": "../../room-output/botany-mid.png"
+  },
+  {
+    "id": 25,
+    "back": "../../room-output/wash-base.png",
+    "front": "../../room-output/wash-mid.png"
+  },
+  {
+    "id": 30,
+    "back": "../../room-output/attic-base.png",
+    "front": "../../room-output/attic-mid.png"
+  },
+  {
+    "id": 19,
+    "back": "../../room-output/cradle-base.png",
+    "front": "../../room-output/cradle-mid.png"
+  },
+  {
+    "id": 51,
+    "back": "../../room-output/viol-base.png",
+    "front": "../../room-output/viol-mid.png"
+  },
+  {
+    "id": 56,
+    "back": "../../room-output/boots-base.png",
+    "backSize": 64
+  },
+  {
+    "id": 7,
+    "back": "../../room-output/bread-base.png",
+    "backSize": 64
+  },
+  {
+    "id": 41,
+    "back": "../../room-output/settle-base.png",
+    "backSize": 64
+  }
+]

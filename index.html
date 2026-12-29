@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c2039" />
+    <meta name="description" content="Move the moon, turn the tide and guide a lantern keeper home through a flooded village." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Borrow the Moon" />
+    <meta property="og:description" content="Move the moon, turn the tide and guide a lantern keeper home through a flooded village." />
+    <title>Borrow the Moon</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232a48'/%3E%3Ccircle cx='16' cy='12' r='8' fill='%23ffecd4'/%3E%3Cpath d='M6 22h20M10 25h11M13 28h4' stroke='%23ffc993' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <style>
+      html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1c2039;color:#fff3de;overscroll-behavior:none}
+      #world{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+      #world:focus{outline:none}
+      #world:focus-visible{outline:2px solid #ffebae;outline-offset:-3px}
+      #recovery:not([hidden]),noscript{position:fixed;inset:0;z-index:1000;background:#121730e6;display:grid;place-content:center;padding:8%;text-align:center;font:1.12rem/1.65 system-ui}
+      #recovery p{max-width:32em}
+      #recovery button{justify-self:center;border:1px solid currentColor;border-radius:2em;font:inherit;background:#282a46;color:inherit;cursor:pointer;padding:.5em 1.6em}
+      #arrival{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#29365b 0,#182442 45%,#10162d 90%);color:#fff0d2;text-align:center}
+      #arrival .harbor{position:relative;width:min(117vw,107vh,1080px)}
+      #arrival svg{display:block;width:100%;height:auto;overflow:visible}
+      @media(prefers-reduced-motion:no-preference){
+        #arrival .harbor::after{content:"";position:absolute;left:35.81%;top:75.59%;width:9.5%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fffacb 4%,#ffce75ae 19%,#ff953e56 39%,transparent);animation:harbor-lantern 2.6s ease-in-out infinite}
+        @keyframes harbor-lantern{0%,100%{opacity:.12}52%{opacity:.98}}
+      }
+      #arrival h1{font:normal min(11.2vw,11.4vh,115px)/1.07 "Palatino Linotype",Palatino,"Times New Roman",serif;letter-spacing:-.043em;margin:0}
+      #arrival i{font:italic .75em Georgia,serif;letter-spacing:-.05em}
+      #arrival p{margin:clamp(10px,3.5vh,36px) 0 0;font:500 clamp(11px,min(1.6vh,3.5vw),15px)/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:#e6c89d;display:flex;gap:min(1em,3vw);align-items:center}
+      #arrival p:before,#arrival p:after{content:"";width:min(3.7em,10vw);height:1px;background:linear-gradient(90deg,transparent,#d4a773)}
+      #arrival p:after{transform:scaleX(-1)}
+      @media(max-aspect-ratio:4/5){
+      #arrival .harbor{width:min(127vw,1180px)}
+      #arrival h1{font-size:17vw;line-height:.95;margin-top:.25em}
+      #arrival span{display:block}
+      }
+      /* The scene can load on its own schedule. Keep the first paint in this document. */
+      /* Keep layout and type at their finished sizes. Let WebGL request its
+         context before the first intricate SVG and gradient raster. If the
+         game script is still arriving, reveal the full scene on its own. */
+      @media(forced-colors:none){
+        #arrival:not(.etched){animation:paper 0s .22s backwards}
+        #arrival:not(.etched) .harbor,#arrival:not(.etched) p::before,#arrival:not(.etched) p::after{animation:reserve 0s .22s backwards}
+        #arrival:not(.etched) .harbor::before{content:"";position:absolute;left:29.6774%;top:17.9412%;width:18.7097%;aspect-ratio:1;border-radius:50%;background:#ffe9b2;visibility:hidden;animation:first-moon 0s .22s backwards}
+        @keyframes paper{from{background:#182442}}
+        @keyframes reserve{from{visibility:hidden}}
+        @keyframes first-moon{from{visibility:visible}}
+      }
+      #arrival{pointer-events:none;user-select:none}
+      #arrival a{position:absolute;z-index:1;top:max(4px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:grid;align-items:center;min-height:44px;padding-inline:10px;color:#fff3de;text-shadow:0 1px 4px #091331;font:500 15px/1.4 system-ui,sans-serif;text-underline-offset:.23em;pointer-events:auto;visibility:hidden;animation:late-link 0s 12s forwards}
+      #arrival a:focus-visible{outline:2px solid #ffebae;outline-offset:1px}
+      @keyframes late-link{to{visibility:visible}}
+      #recovery:not([hidden])~#arrival,#arrival[inert] a{display:none}
+      @media(forced-colors:active){#arrival{color:CanvasText;background:Canvas;text-shadow:none}#arrival svg{visibility:hidden}}
+    </style>
+    <noscript><style>#arrival{display:none}</style></noscript>
+  </head>
+  <body>
+    <canvas id="world" inert aria-label="Borrow the Moon, a tidal village at dusk" tabindex="0"></canvas>
+    <div id="ui" inert></div>
+    <aside id="recovery" role="alert" hidden>
+      <p></p><button type="button">Reload the harbor</button>
+    </aside>
+    <main id="arrival">
+    <div class="harbor" aria-hidden="true">
+    <svg viewBox="-310 0 620 340" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+    <linearGradient id="eve" x2="0" y2="1">
+    <stop stop-color="#3a4d78"/><stop offset=".45" stop-color="#7776a0"/><stop offset=".8" stop-color="#dd9489"/><stop offset="1" stop-color="#ffc284"/>
+    </linearGradient>
+    <linearGradient id="wax" x2=".25" y2="1"><stop stop-color="#fffae1"/><stop offset=".7" stop-color="#ffe9b2"/><stop offset="1" stop-color="#ffbe75"/></linearGradient>
+    <radialGradient id="lit" cy="0" r=".5" gradientTransform="scale(1 1.28)" href="#tide"/><radialGradient id="tide"><stop stop-color="#ffaf76"/><stop offset=".27" stop-color="#c48386"/><stop offset=".69" stop-color="#59658b" stop-opacity=".64"/><stop offset="1" stop-color="#496389" stop-opacity="0"/></radialGradient>
+    <pattern id="cut" patternUnits="userSpaceOnUse" width="8" height="5">
+    <path d="M0 1h8M0 3.7h8" stroke="#111a36" stroke-width=".7"/>
+    </pattern>
+    <pattern id="rock" href="#cut" patternTransform="rotate(-57)"/>
+    <path id="dusk" d="M-201 208a201 201 0 0 1 402 0"/>
+    <path id="glint" d="M0-6Q.4 0 5 0 0 .5 0 6-.6 0-5 0-.4 0 0-6"/>
+    <path id="wake" d="M-139 0q18-2 46 0l-21 1m29 2 45-1 6 1-36 1m57-4 75-.6-28 1.7m-84 7 23-2 32 2-33 1m66-4 57-1-11 1m18-4h23l-15 1m-60 9h44l-40 1m-171-2h20l-15 1"/>
+    </defs>
+    <use href="#dusk" fill="url(#eve)"/>
+    <use href="#dusk" fill="url(#cut)" opacity=".41"/>
+    <circle cx="-68" cy="119" r="110" fill="url(#tide)" opacity=".6"/>
+    <circle cx="-68" cy="119" r="58" fill="url(#wax)"/>
+    <path fill="#d79563" opacity=".29" d="M-122 109l9-15 4 1 4-9 11-3 3 8-8 7 14 2 3 5-4 6-16 1-7 8-6-6-6 3m63-29 10-7 3 6 10 1 6 6-3 10-9 2 3 6-11 9-10-3-2-11 3-6-8-6zm33 27 7-2 5 10-5 6-6-4m-82 3 9-4 7 3 1 9-7 3z"/>
+    <path fill="url(#cut)" opacity=".2" d="M-124 133q21 36 56 31t57-36a58 58 0 0 1-113 5"/>
+    <g fill="#ffeac2">
+    <use href="#glint" x="-144" y="53"/><use href="#glint" x="193" y="65"/><use href="#glint" x="18" y="44"/><use href="#glint" x="107" y="21"/>
+    <path stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M-197 101h0m35-13h0m54-49h0m39-23h0m38 29h0m62-21h0m24 55h0m38-33h0m49 15h0m30-18h0m48 63h0m27 27h0m-467-3h0m218-44h0"/>
+    </g>
+    <path fill="#f9be96" d="m-261 154 72-6 11-4 38-1 6-5 4 1 9-4 13 4 25 2-49 3-18 4 49-1-16 3zm246-24 48-6 11-8 10 1 16-8 39 4-39 1-11 7 90 2z"/>
+    <path fill="#57577e" d="m-246 146 59-5 8-7 9 2 14-12 15 2 7 9 33 2-47 3zm-36 15 95-7 61 1-30 3zm136-42 21-6 7-1 7 5 20 1zM97 94l29-3 18-9 14 6 67 9z"/>
+    <path fill="#333859" d="M-59 135q8-1 12 3 4-7 14-6-10 2-13 10-5-5-13-7m27-17q8-2 11 2 4-7 11-7-7 3-10 10-5-4-12-5m-7 24q5-1 7 2 2-5 9-5-6 2-8 8z"/>
+    <path fill="#57577d" d="m-274 206 44-5 12-6 11 2 12-11 11 2 12-9 11 2 13 11 8-3 19 6 10 7 202-12 151 9 29 7z"/>
+    <path d="M-306 206a260 86 0 0 0 520 0Z" fill="url(#lit)" opacity=".9"/>
+    <g fill="#91a1c3" opacity=".58">
+    <use href="#wake" transform="translate(0 207) scale(1.93 .6)"/>
+    <use href="#wake" transform="translate(33 219) scale(-1.57 .8)"/>
+    <use href="#wake" transform="translate(-41 231) scale(1.42 1)"/>
+    <use href="#wake" transform="translate(21 246) scale(-1.8 1.3)"/>
+    <use href="#wake" transform="translate(-7 268) scale(1.5 1.45)"/>
+    <use href="#wake" transform="translate(0 294) scale(-1.12 1.4)"/>
+    </g>
+    <path fill="url(#wax)" d="M-138 206h128l-31 2-65 1 23 1 46 2-60 1-13 2 46 1 7 2-63-1 19-3-22-3 33-2zM-71 214l52 1-32 2M-106 221l39-2 41 2-43 2 21 2-52-1zM-122 228l29-2 22 2-32 2M-60 229l29-3 18 3-28 1M-108 234l23-3 45 3-31 2 20 2-48 1 9-4M-114 244l24-3 51 2-42 3 7 2-46-2M-57 248l47 2-16 2-40-1M-103 254l34-2 23 3-18 2-30-1M-95 263l52-5 18 3-33 4M-65 269l32-5 18 3-16 2M-66 274l32-2-3 2-22 2M-62 281l32-2 22 3-23 1M-72 288l37-2-29 4M-48 296l33-2-17 3"/>
+    <g fill="#141c38">
+    <path d="M-27 215v-21h25v-17l13-15 5 4v-17l11-10v-8h4v7h19v7l8-11 11 8v-13l6-10h24v-12h-3l13-10 14 10h-3v35l9-9v-9h4v10l11 10v16l17-14 10-20 7-2 3-28h-3v-3h3v-9l-2-1 10-6 10 7h-3v9h3v3h-3l3 30 14 4 12 24 15 10 25 35 19 8-43 2-11 4-13-2-6 5h-54l-18 3-16-4H88l-10 3H46l-9-3z"/>
+    <path d="M-5 194v-33h4v33m-4-29-35-9 36 27v-3l-30-20 30 8zM-39 157h1v22l6 4v6h-13v-6l6-4zM108 99v-9h1v9m-4-6h7v1h-7M188 81v-9h1v9"/>
+    </g>
+    <path fill="#676583" d="M14 165v-15l13-11-3 12v10zm16-26h19l2 10H26zm43-19h25v12H68zm28-12h17v26l-6 3v-24h-11zm-41 30 8 6v14H55v-14zm62 8 8-10 10 10v22l-8-10-7 3zM181 97h13l-5 26h-11zm-21 51 10-20 17-2-16 20-18 16zm36-20 11 4 12 30-23-23-15 14zm-14 26 13-11 10 19-15 17 1-18-23 33 6-23zm39 11 12 5 17 28-16-10-11 4 6-10zm-4 21 7 14-21 6z"/>
+    <path fill="url(#rock)" d="m145 163 23-36 39 2 49 74H145zm-132-8 13-16h30v14l-24 14zM68 132l7-13h23v13z"/>
+    <path fill="#464b70" d="M0 177h24v15H0zm17-8 15-15 13 15zm26-16h-7l7-10 9 10v24h-9zm27-7 12-12 10 12v14H70zm20 46v-31l10-12 9 11v32zm20-19 9-15h11l-9 15zm18 20v-18l14-16 13 17v17zM48 193v-20l13-13 12 13v20zm-74 5H89v4H-26zm27 6h73v4H1z"/>
+    <path fill="#171d39" d="M4 177l12-11 12 11v16H4zm70 16v-24l15-16 30 2-11 15v23zm-47-15h9v15h-9zm77-71h3v10h-3zm7 0h3v10h-3zM-19 195h4v22h-4zm25 0h4v22H6zm28 0h4v22h-4zm28 0h4v22h-4z"/>
+    <path fill="#ffb460" d="M6 178h3v7H6zm12-1h3v4h-3zm10-11h6v5h-6zm13-14h3v5h-3zm14-4h5v7h-5zm2 27h5v7h-5zm9 0h3v7h-3zm15 1h4v5h-4zm-5-32h3v7h-3zm5 0h3v7h-3zm31 34h3v6h-3zm19-32h4v6h-4zm6 30h4v9h-4zm8 0h3v9h-3zm37-91h13v7h-13z"/>
+    <path fill="#fff6b7" d="M30 178h4v8h-4zm28-15 3-3 3 3v5h-6zm37 13h5v9h-5zm24 1h3v5h-3zm66-92h7v7h-7zm-202 98h3v6h-3z"/>
+    <path stroke="#ffca80" fill="none" d="M109 120a5 5 0 1 0 .1 0m0 1v4l3 1M16 155l12-14m43 1 10-9 9 9m83-16 20-2M-16 193h175m-175 2h61m12 0h32m-108-5h7m99-22h32"/>
+    <path fill="#e7a16a" d="M-31 223h37l-19 1M11 220h63l-30 2M80 222h25l-15 2M118 220h45l-27 2M19 227l19-1-6 3M32 233l34-4 4 2M87 227h23l-10 2M116 233l33-4-7 2M84 237h18l-14 2M26 238l17-2-11 3M42 244l19-4-5 3M128 243l25-4-12 4M83 246h31l-20 2M32 254l16-3 20 1-18 2M123 255l13-5 21 1-19 2M76 259l16-3 27 1-25 2M32 266l24-6-5 4M129 268l21-5-10 5M75 277l28-6-12 4M32 287l20-5 8 2"/>
+    <path fill="#0e172e" d="M-239 318l105-50 46-2 16 10-2 13h-9v-9h-10l-30 18v11h-8v-7l-20 11-62 4zm66-61h7v33h-7zm29 4h4v12h-4zm40 5v-12h4v12zm-10 1v-14h4v13z"/>
+    <path fill="#6c6a83" d="m-207 304 71-35 44-1 16 8-44 2-17 9 30-1-7 4-40 3-13 7 31-1-21 7z"/>
+    <path fill="url(#cut)" d="m-207 304 71-35 44-1 16 8-81 30z"/>
+    <g fill="#ffcb7b">
+    <path d="m-186 295 32-17 21-1-19 4zm59-19 26-4 16 3zm-30 13 26-2-7 3zm7 10 30-4-7 3zm-48 11 24-6 7 3z"/>
+    <circle cx="-88" cy="257" r="17" fill="url(#tide)"/><path fill="#eb912d" d="M-115 231q-2-12 6-13 8-1 8 11l-1 2 6 4 4 10 6 3-3 3-9-5-1 11q-8 4-21-1l5-15-6 8-3-2 4-12z"/>
+    <path d="M-112 220q9-6 11 8l-4 3 5 2 4 3 5 10-8-7-3 14-2-15-11-3 11-5q1-10-8-10zm-6 15 3-1-7 12z"/>
+    <path fill="#462939" d="m-116 234 16 12-1 2-16-12zm0 9 8 2-2 8-8-2z"/>
+    <path stroke="currentColor" fill="none" d="M-91 254q3-10 6 0"/>
+    <path fill="#fffcc8" d="M-91 254h6v7h-6z"/>
+    <path fill="#fff0cc" d="M-136 272v-6q-4-3-2-7l4 4 6-1 1-6 6 1v5l-4 1-1 9h-2v-5l-5 1-1 4z"/>
+    <path fill="#ad583a" d="m-128 257 4-2-1 7h-3z"/>
+    <path fill="#f6c178" d="M-110 259v7l-1 1v-8zm10-2v9h-1v-8z"/>
+    </g>
+    </svg>
+    </div>
+    <h1>Borrow <span><i>the</i> Moon</span></h1>
+    <p role="status">Loading the harbor</p>
+      <a href="" tabindex="0">Reload the harbor</a>
+    </main>
+    <noscript>Enable JavaScript to visit the harbor.</noscript>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

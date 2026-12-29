@@ -1,0 +1,210 @@
+.guide .tide-help {
+  --gutter: clamp(14px, 3.4vw, 26px);
+  --inset-x: max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --inset-y: max(8px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  width: 666px;
+  max-width: calc(100vw - 2 * var(--inset-x));
+  max-height: calc(100vh - 2 * var(--inset-y));
+  max-height: calc(100dvh - 2 * var(--inset-y));
+  padding: 0 var(--gutter) 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 70px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffe1ae70 transparent;
+  color: #fff4e2;
+  /* Sample the 155deg #2b304aef to #142136fa ramp ending at 68%.
+     Each SVG clips its 40x32 PNG before the padding box repeats under
+     the border. The PNG compensates for the dark fallback color.
+     Use horizontal weights .393 here, .23 in portrait and .47 when short. */
+  background: #142136cc url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2032'%20preserveAspectRatio='none'%3E%3Cimage%20width='40'%20height='32'%20preserveAspectRatio='none'%20href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAgCAYAAABgrToAAAAB9klEQVR42s2Xa27EIAyEJ4gbVT1Ib9oT1tXysg2miSGplj/RbvH0i7EZ7/Hx+fVNoIMIB/IT6QkcoPwkEEDpeeD1OW/Kn/l7NA2OBZp224+qo2KbluTAEX+IQvqzId4BGGApZgKW9i+DVb2YRey3vgus7VFafEJA+U7pZfhIoLAJBvHPK1gqiRa7AFazyBnkTegy0NXSHIzhd8E47gUYRjCryLfBklYHpppvOLUEmLJUu/UamNrTF/3kJS2waW1yc6JkMG8QnWQLOcBy6ImeALNKCtzFjjttFUzVIMfpa6hkj7ON0sXbYOp4qnhXEi6wGluPWIP1RV/qYei85jD3g9XkRC8YlPW5wVRc0eUm6i58tIt6HUzZknKTorMKVksqzvxSgJ365RNg9URqkywZ+SAuwbTWCCZOTbqJvIJUBn1gAoLBJi/Zrh8XWNWPAAKRFvtLSBq5F0y99AkYykoZ9E4Ym2DDpNMNCmqle9AxYVhg6JyErWoDjAEXJgwPGJuAD0xkEOF8wiCrRsSA2oPZI5gHTGfw4uhzAWz8kTSeiGtFtBo0R58rfjkHU0Pt2oqkRbbA5Gi1C6a6+AYw42fAPUtYncMvDTANf9+KalpxGvmTYNwkoPCOYMrqTsBO/fJZQCB4Jwz844piSHgrMNXFEzCs3v53rl+DfloEvFgx3wAAAABJRU5ErkJggg=='/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+/* Override animated opacity without restarting the guide arc on close. */
+.guide:has(.tide-help[open]) > :not(.tide-help) { opacity: 0 !important; }
+.guide .tide-help header {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 8px 8px 6px var(--gutter);
+  /* Hold #292f49 to 90% then fade to transparent. The 1x205 strip
+     centers a sample at 90% and avoids a cold gradient on first open. */
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAADNCAYAAAB5PxpGAAAAIklEQVR42mPQ1Pf8z8TAwMAwSowSo8SgI76AiM9EsshQAgBMshZAha2FXgAAAABJRU5ErkJggg==") center / 100% 100% no-repeat;
+}
+/* Keep the sticky title readable when images are blocked. Inset a rectangle
+   inside the panel's curved corners to avoid a second rounded paint.
+   Leave one alpha step to preserve the original text antialiasing. */
+.guide .tide-help header::before {
+  content: ''; position: absolute; inset: 2px 12px 10%; z-index: -1;
+  pointer-events: none; background: #292f49fe;
+}
+.guide .tide-help h1 { margin: 0 auto 0 0; font-size: clamp(24px, 4.8vw, 31px); }
+.guide .tide-help .guide-icon { position: static; flex: none; }
+.guide .tide-help .guide-icon:focus-visible { outline-offset: -2px; box-shadow: none; }
+.guide .tide-help p { font-size: 17px; line-height: 1.38; text-wrap: pretty; }
+.guide .tide-help .guide-keys {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 6px 32px;
+  padding-block: 15px;
+  margin-top: 14px;
+  border-block: 1px solid var(--edge);
+}
+.guide .tide-help dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 7px 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.guide .tide-help dl div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; }
+.guide .tide-help dd { margin: 0; }
+.guide-gestures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 18px;
+  margin-top: 10px;
+  padding-block: 8px;
+  border-block: 1px solid var(--edge);
+  font: 14px/1.35 system-ui, sans-serif;
+}
+.tide-help summary {
+  margin-top: 7px;
+  border-top: 1px solid var(--edge);
+  font: 14px/44px system-ui, sans-serif;
+  color: #ffdb9f;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tide-help summary:focus-visible { outline: 2px solid #ffdfa8; outline-offset: -2px; }
+.guide-shortcuts:not([hidden], [open]) + .guide-source summary { margin-top: 0; }
+.guide .tide-help .guide-source p {
+  font: 14px/1.5 system-ui, sans-serif;
+  margin: 0 0 6px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.guide-source [data-file] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  color: #ffdb9f;
+  font: 14px/1.35 system-ui, sans-serif;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #ffdb9f80;
+  touch-action: manipulation;
+}
+.guide-source [data-file] svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+.guide-source [data-file]:hover { color: #fff4e2; text-decoration-color: currentColor; }
+.guide-source [data-file]:focus-visible { outline: 2px solid #ffdfa8; outline-offset: 1px; }
+.guide .guide-source small {
+  margin: 0;
+  font: 13px/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.guide .tide-help details .guide-keys { margin: 0; border: 0; padding: 0; }
+.guide .tide-help .chapters { margin: 15px 0 0; padding-bottom: 16px; }
+.guide .tide-help .chapters h2 { font-size: 20px; }
+.guide .tide-help .chapters div { grid-template-columns: repeat(8,minmax(0,1fr)); }
+.guide .tide-help .chapters button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 9px 1px 7px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.guide .tide-help .chapters button:last-child { grid-column: auto; }
+.guide .tide-help .chapters svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide .tide-help .guide-settings { align-items: center; margin-top: 14px; }
+.guide .tide-help .guide-settings small { flex: 1 1 185px; margin: 0 0 0 6px; line-height: 1.25; }
+.guide .tide-help div button:hover { background: #fff5df24; color: #ffe1ad; }
+.guide .tide-help div button[aria-pressed=true] { background: #ffe1ad; color: #17203b; }
+@media(max-width: 610px), (max-height: 490px) {
+  .guide .tide-help { --gutter: 14px; padding-bottom: 13px; }
+  .guide .tide-help p { font-size: 16px; }
+  .guide .tide-help .guide-keys { gap: 6px 18px; margin-top: 10px; padding-block: 12px; }
+  .guide .tide-help dl { font-size: 13px; row-gap: 6px; }
+  .guide-gestures { font-size: 13px; }
+  .guide .tide-help .chapters { margin-top: 11px; padding-bottom: 12px; }
+  .guide .tide-help .guide-settings { margin-top: 12px; gap: 6px; }
+  .guide .tide-help .guide-settings button { padding-inline: 9px; font-size: 13px; }
+}
+@media(max-width: 545px) {
+  .guide .tide-help .guide-keys, .guide-gestures { grid-template-columns: minmax(0,1fr); }
+  .guide .tide-help .chapters div { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .guide .tide-help .chapters button:last-child { grid-column: auto; }
+  .guide .tide-help .guide-settings button { flex: 1 1 auto; }
+  .guide .tide-help .guide-settings small { margin: 3px 0 0; flex-basis: 100%; text-align: center; }
+}
+@media (max-width: 545px) and (orientation: portrait) {
+  .guide .tide-help { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2032'%20preserveAspectRatio='none'%3E%3Cimage%20width='40'%20height='32'%20preserveAspectRatio='none'%20href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAgCAYAAABgrToAAAACBklEQVR42u2XaW6EMAyFHcSNqh6kN+0JeRUhi7eEBBjN/Gg0GrE45ov97ED4+v75BSEQaP+F+E8U4j/Y8X5PnCMkk0DpvNrtXg7beIfNPc6PuQTly3nOumFbGJAxBCmANlC6no6PmwLAAUp2KhC7h/ScFcBSIDpADECB745Bk0D1PC8J1V+Kf7RdN2BhF10gsPQwIBZtm24NVKNzZApUhgAq/olFsBiUVSsgKD3llJSnDAPlxRdpaCD9vJTieUFrW66famt8WCAVEDAfEXCjbckTTyrsVNBeupRckm0biNcAS/GQoIeAbLrqokaAtI4LYFM/14CkDAwQA/YKq6wJIbeZRwStG3yjqGwf9XowNQDnBS2cl6h3gdxMpWtiDoV1o6pBEbELgq7O9RbpAokGL66xjNUiuQYkI3YG5MnBSEhoWAHOC7oDZNOl5OJrmknmADw29ksVNgkkI+ZXvWn4OYKnFTYiaPTTNQQkpcQBHxC01k99+QC1gHQWZE+OjZqWDpBc/RyQ2YEGgOrmUF4WKKcYXnT6TVoJ2vTCISC9t+epcqu7Kej2TuABcY2pDUDpPEcQzwhav/QOAAkYb8gimQKygm4DeV1gbPBGHe4Kur/PXhsrKFbxDJD8noD6oHp4sAgOC/qlQN0U3xX0awCJA74fyACSfqP+sLHiQ8HyWOjDxz/g3fEHoW6MTfur6p0AAAAASUVORK5CYII='/%3E%3C/svg%3E"); }
+}
+@media(min-width: 546px) and (max-height: 430px) {
+  .guide .tide-help { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2032'%20preserveAspectRatio='none'%3E%3Cimage%20width='40'%20height='32'%20preserveAspectRatio='none'%20href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAgCAYAAABgrToAAAAB8UlEQVR42sWXAY7EIAhFfxtutNmD7E33hmxsOxYEkdo2azJxxqGIXx/S5ev755eZF0b5YAHvfRlDGWPsfR3bemy28n/G5gPSrvxm3cs5Gv+A44NqcNXQmbQ6H0y491B2bsAmOBG0ticGr8wd9cpkbCeRCzDq9oI7gj+fc2ybBZTvVsGuQmZssM2eOqFq8IIsAa7ttoSqGaVd1eCPR0H79sS9A262RNr5TnOqHWJEZ/N4/oBkCoSF95kmQXAXCKOygARCNXOuLoKwbBpp1fyFdP87F0OaYFc1jPNdGoQFXhpq7KQvugGCP5mzgBEIYkvxsfs8Qwysaku62/weCMaX2HoSSdkDITfZtfSBFoRWNXlG6eY9igwIn4DCc3so7ym4GvLug2DTUPO83QFJdvUHSqUPMdnoHk3eIIC3UAXW3sgvq9L3KJ4AocmHqm2JWmfyR0DQ53MAQquaCjBZUOJBEFx/6DRS1ct1EJo0pNNHFoSobRT7ZXyuoIxpP2+aCIQ4wJxqeBOEMMBaJEwWlPU8uSDMqWYoHr1ZTYJg/GGiURKEbkH5BAgjBTsg5ApKedO45+5mK2dwHb1ZhSAY1a6DMKY4V1DiLRBGeXA6fXgFKh5uBGAdFZQRCG+oFkPyDyAkt7j/ZvVG+ri2xYM3q7dBiNof8rMv3d5zOp4AAAAASUVORK5CYII='/%3E%3C/svg%3E"); }
+  .guide .tide-help header { padding-block: 2px; }
+  .guide .tide-help h1 { font-size: 23px; }
+  .guide .tide-help p { font-size: 15px; line-height: 1.25; }
+  .guide-gestures { margin-top: 5px; padding-block: 5px; row-gap: 3px; }
+  .guide .tide-help .guide-keys { margin-top: 5px; padding-block: 5px; }
+  .guide .tide-help dl { row-gap: 2px; }
+  .guide .tide-help .chapters { margin-top: 5px; padding-bottom: 7px; }
+  .guide .tide-help .chapters h2 { margin-bottom: 5px; font-size: 18px; }
+  .guide .tide-help .chapters button { padding-block: 4px; gap: 2px; }
+  .guide .tide-help .chapters svg { width: 20px; height: 20px; }
+  .guide .tide-help .guide-settings { margin-top: 7px; }
+}
+/* Keep checkpoint names above the fold on short phones. The header stays
+   pinned while settings scroll into view. Preserve the 44px control floor. */
+@media (min-width: 546px) and (max-height: 350px) {
+  .guide .tide-help header { padding-block: 0; }
+  .guide .tide-help p { line-height: 1.2; }
+  .guide .tide-help .guide-keys { margin-top: 4px; padding-block: 3px; }
+  .guide .tide-help .chapters { margin-top: 4px; }
+  .guide .tide-help .chapters h2 { margin-bottom: 4px; }
+  .guide .tide-help .chapters button { padding-block: 2px; }
+}
+@media (max-width: 545px) and (max-height: 640px) {
+  .guide .tide-help .guide-keys { padding-block: 10px; }
+  .guide .tide-help dl { row-gap: 5px; }
+  .guide .tide-help .chapters h2 { margin-bottom: 8px; }
+  .guide .tide-help .chapters button { padding-block: 6px; }
+}
+@media (forced-colors: active) {
+  .guide .tide-help, .guide .tide-help header { background: Canvas; }
+  .guide .tide-help header::before { content: none; }
+  .guide .tide-help .guide-settings button[aria-pressed=true] { text-decoration: underline double; }
+}

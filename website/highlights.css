@@ -1,0 +1,217 @@
+.verse-marks {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-right: calc(var(--space) * .2);
+  color: #ffd999;
+  filter: drop-shadow(0 1px 4px #031126);
+}
+.verse button {
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  width: var(--space);
+  height: var(--touch);
+  touch-action: manipulation;
+}
+.verse button:focus-visible { outline: 2px solid #fff2ce; outline-offset: 0 }
+.verse [data-pick] svg { width: min(69%, calc(var(--touch)*.88)); opacity: .7 }
+.verse [data-pick][aria-pressed=true] svg, .verse button:is(:hover,:focus-visible) svg {
+  opacity: 1;
+  color: #fff1c9;
+  filter: drop-shadow(0 0 6px #ffc16b70);
+}
+.verse [data-pick]::after {
+  position: absolute;
+  bottom: 1px;
+  width: 48%;
+  height: 5px;
+  content: "";
+  background: currentColor;
+  clip-path: polygon(0 50%,42% 36%,50% 0,58% 36%,100% 50%,58% 64%,50% 100%,42% 64%);
+  opacity: 0;
+}
+.verse [data-pick][aria-pressed=true]::after { opacity: 1 }
+.verse [data-pause] {
+  width: max(40px, calc(var(--space) * .8));
+  margin-left: calc(var(--space) * .12);
+}
+.verse [data-pause]::before {
+  position: absolute;
+  left: 0;
+  content: "";
+  height: 45%;
+  width: 1px;
+  background: linear-gradient(transparent,#ffdb9a9c,transparent);
+}
+.verse [data-pause] svg { width: clamp(16px, 1.4cqw, 25px) }
+.verse [data-pause][data-paused=true] path:first-child,
+.verse [data-pause]:not([data-paused=true]) path:last-child { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .verse [data-pick] svg, .verse [data-pick]::after { transition: opacity .42s, color .42s, filter .42s, transform .42s }
+  .verse [data-pick][aria-pressed=true] svg { transform: translateY(-2px) }
+  .verse-moon { transition: transform .72s ease; transform: translateY(1px) }
+  [aria-pressed=true] .verse-moon { transform: translateY(-1px) }
+}
+/* Three original plates in the same fixed opening. */
+[data-photo] { opacity:0 }
+[data-photo].revealed { opacity:1 }
+img[data-photo] {
+  position:absolute;
+  pointer-events:none;
+  z-index:-2;
+  left:30%;
+  top:0;
+  width:85%;
+  height:100%;
+  object-position:43% 44%;
+  mask-image:linear-gradient(to right,transparent,black 28%);
+}
+img.third {left:13%;width:90%;object-position:50% 50%;mask-image:linear-gradient(to right,transparent,black 37%)}
+.signals {
+  --touch:clamp(44px,5.7cqh,60px);
+  --space:clamp(48px,min(4.2cqw,7.25cqh),80px);
+  position:absolute;
+  display:grid;
+  justify-items:center;
+  right:max(4.6cqw,env(safe-area-inset-right));
+  bottom:max(4.5cqh,env(safe-area-inset-bottom));
+  color:#ffda9c;
+  font:normal clamp(22px,min(2.06cqw,3.4cqh),46px)/1.16 Georgia,serif;
+  text-align:center;
+  isolation:isolate;
+  text-shadow:0 2px 4px #030919,0 0 14px #061120;
+}
+.signals::before {
+  content:'';position:absolute;inset:-85% -65% -95%;z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse,#041023ed 10%,#091429bf 38%,transparent 70%);
+}
+.inscriptions {display:grid}
+.inscriptions>div {grid-area:1/1; opacity:0;visibility:hidden; display:grid;justify-items:center;gap:.3em}
+.inscriptions .current {visibility:visible;opacity:1}
+.inscriptions em {color:#fff4df}
+.inscriptions small {
+  font-size:max(12px,.43em);letter-spacing:.17em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.45em;
+}
+.inscriptions small::before,.inscriptions small::after {
+  content:'';display:block;width:3em;height:.85em;
+  background:currentColor;
+  clip-path:polygon(0 50%,80% 42%,91% 35%,94% 0,97% 35%,100% 50%,97% 65%,94% 100%,91% 65%,80% 58%);
+}
+.inscriptions small::after {scale:-1 1}
+.signals .verse-marks {margin-top:.27em}
+.signals [data-pause] { min-width:44px }
+.signals [data-pick] svg {opacity:.82}
+@media(prefers-reduced-motion:no-preference) {
+  [data-photo] {transition:opacity 1.12s ease-in-out}
+  .inscriptions>div {transition:opacity .4s, visibility 0s .4s;transform:translateY(-.2em)}
+  .inscriptions .current {transition:opacity .5s .32s,visibility 0s .32s,transform .52s .28s;transform:none}
+}
+@media(max-aspect-ratio:7/5) {
+  img.second {left:34%; object-position:36% 42%}
+  img.third {left:14%;width:93%;object-position:56% center}
+}
+@media (min-aspect-ratio:2/1) {
+  img.third {object-position:center 57%}
+}
+@media(max-aspect-ratio:1/1) {
+  img[data-photo] {
+    left:0;width:100%;height:69%;
+    object-position:29% 46%;
+    mask-image:linear-gradient(black 80%,transparent 100%)
+  }
+  img.third {height:66%;object-position:68% center;mask-image:linear-gradient(black 87%,transparent 100%)}
+  main .scene {transform:translateX(min(-41%,-50cqw))}
+  .signals {
+    --space:clamp(44px,8.8cqw,55px);
+    --touch:clamp(44px,5cqh,56px);
+    right:auto;bottom:auto;
+    top:max(2.65cqh,calc(4px + env(safe-area-inset-top)));
+    left:max(2.55cqw,env(safe-area-inset-left));
+    font-size:clamp(17px,min(4.76cqw,2.52cqh),30px);
+    justify-items:start;
+  }
+  .signals::before {inset:-90% -21% -80% -82%;background:radial-gradient(ellipse,#041023e6 10%,#07162bd9 44%,transparent 70%)}
+  .inscriptions>div {justify-items:start;gap:.22em}
+  .inscriptions {padding-left:.57em}
+  .inscriptions small {font-size:max(11px,.45em);letter-spacing:.1em}
+  .inscriptions small::before {display:none}
+  .inscriptions small::after {width:1.9em}
+  .signals .verse-marks {margin-top:.06em}
+}
+@media(max-aspect-ratio:2/3) {
+  main .scene {transform:translateX(min(-42%,-50cqw))}
+}
+@media(max-width:365px) and (orientation:portrait){
+  .signals {left:max(2px,env(safe-area-inset-left));font-size:16px}
+  .inscriptions {padding-left:12px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .signals {
+    right:max(2cqw,calc(env(safe-area-inset-right) + 2px));
+    bottom:max(1.5cqh,calc(env(safe-area-inset-bottom) + 2px));
+    font-size:20px
+  }
+  .signals .verse-marks {margin-top:0}
+  .inscriptions>div {gap:.16em}
+  .signals::before {inset:-55% -52% -70%}
+}
+@media(forced-colors:active) {
+  /* Pair system ink with a solid surface over the photographs. */
+  .signals .verse-marks {forced-color-adjust:none;filter:none;background:ButtonFace;color:ButtonText}
+  .signals [aria-pressed=true] {background:Highlight;color:HighlightText}
+  .signals .verse-marks button:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+  .signals .verse-marks button:is([data-pick],[data-pause]) svg {color:inherit;filter:none;opacity:1}
+  .signals [data-pause]::before {background:ButtonText}
+}
+
+[data-carousel]:not(.interactive) button {display:none}
+
+/* The original Folio sequence. Keep both the exposed crossing and the
+   pool behind the wheel in frame, then look up the steps toward the doors. */
+img.second {
+  left:16%;width:91%;height:106%;object-position:40% top;
+  mask-image:linear-gradient(90deg,transparent,black 35%)
+}
+img.third {
+  left:24%;width:83%;height:104%;object-position:38% 46%;
+  mask-image:linear-gradient(90deg,transparent,black 29%)
+}
+@media (max-aspect-ratio:7/5) {
+  img.second {left:19%;width:86%;object-position:41% top}
+  img.third {left:29%;width:80%;object-position:38% 50%}
+}
+@media (min-aspect-ratio:2/1) {
+  img.second {object-position:40% 38%}
+  img.third {object-position:38% 60%}
+}
+@media (max-aspect-ratio:1/1) {
+  img[data-photo] {left:0;width:100%;height:69%;object-position:45% 44%;mask-image:linear-gradient(black 80%,transparent 100%)}
+  img.third {height:65%;object-position:43% 46%;mask-image:linear-gradient(black 86%,transparent 100%)}
+  .signals::before {inset:-87% -24% -74% -75%}
+}
+@media (max-aspect-ratio:2/3) {
+  img.second {height:68%;object-position:45.5% 44%}
+  img.third {height:65%;object-position:43% 44%}
+}
+@media (max-aspect-ratio:1/1) and (max-height:690px) {
+  img.second {height:64%}
+  img.third {height:60%}
+}
+
+/* In the narrowest sky, leave the moon clear on the right. */
+@media (max-width:371px) and (orientation:portrait), (min-aspect-ratio:51/100) and (max-aspect-ratio:2/3) and (max-width:510px) {
+  .inscriptions small::after {display:none}
+  .inscriptions em {width:8em; text-align:left; text-wrap:balance}
+  .inscriptions>div {grid-template-rows:auto 2.32em}
+  .signals .verse-marks {margin-top:0}
+  .signals::before {inset:-65% -4% -54% -77%}
+}

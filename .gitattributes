@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.img binary
+*.webp binary
+*.png binary
+*.wav binary
+*.zip binary
+# Preserve the publisher's copy exactly, including the original line endings.
+docs/licenses/playwright/LICENSE -text whitespace=cr-at-eol

@@ -1,0 +1,21 @@
+Borrow the Moon
+Copyright © 2026 Borrow the Moon contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+You may use, copy, modify and redistribute Borrow the Moon under version 3
+only of the GNU General Public License, as published by the Free Software
+Foundation. The full terms are in LICENSE.
+
+The game comes without warranty, including any implied warranty of
+merchantability or fitness for a particular purpose, to the extent
+permitted by applicable law. See sections 15 and 16 of the license.
+
+This grant covers the project’s own code, scripts, artwork, sound, text
+and media to the extent the contributors hold rights in them. Third-party
+components retain their own licenses and notices. The project claims no
+exclusive rights in the lunar survey measurements.
+
+For component licenses, data sources and credits, see THIRD-PARTY-NOTICES.md,
+DEPENDENCIES.md and docs/CREDITS.md in the source.
+The game’s Help menu provides the license, notices and access to the
+corresponding source.

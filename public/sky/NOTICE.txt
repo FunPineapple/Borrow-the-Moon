@@ -1,0 +1,24 @@
+Borrow the Moon | Lunar survey data
+
+The Moon's surface uses public scientific measurements from NASA's
+Lunar Reconnaissance Orbiter, Lunar Orbiter Laser Altimeter (LOLA).
+Credit to David E. Smith and the LOLA team, Goddard Space Flight Center.
+NASA Planetary Data System, Geosciences Node
+Data set LRO-L-LOLA-4-GDR-V1.0
+
+LDAM_10_FLOAT (albedo, v1.0)
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/float_img/ldam_10_float.lbl
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/float_img/ldam_10_float.img
+
+LDEM_16 (height, v3.1)
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.lbl
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img
+
+The game uses resampled albedo and relief derived from local height
+differences. The two packaged maps, lunar.bin and lunar-low.bin, are
+for rendering. The original survey arrays remain in the archive.
+The game, projection, shaders, lighting and animation are independent
+work. NASA does not sponsor or endorse this game.
+
+NASA usage guidelines
+https://www.nasa.gov/nasa-brand-center/images-and-media/

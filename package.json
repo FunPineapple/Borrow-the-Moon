@@ -1,0 +1,46 @@
+{
+  "name": "borrow-the-moon",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "An interactive harbor at dusk. Move the moon, follow the tide and bring Pip home.",
+  "version": "3.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "art": "node tools/art.mjs",
+    "art:check": "node tools/art.mjs --check",
+    "art:pack": "node tools/art.mjs --pack",
+    "art:bake": "node tools/art.mjs --bake",
+    "source": "node tools/source-archive.mjs",
+    "predev": "node tools/art.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "prebuild": "node tools/art.mjs",
+    "build": "vite build",
+    "prebuild:offline": "node tools/art.mjs",
+    "build:offline": "node tools/build-offline.mjs",
+    "precheck:offline": "node tools/art.mjs",
+    "check:offline": "node tools/build-offline.mjs --check",
+    "build:pages": "npm run build && node tools/stage-pages.mjs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node tools/art.mjs",
+    "test": "node --import tsx --test --test-concurrency=4 \"{tests,src}/**/*.{test,spec}.ts\" tools/*.test.mjs",
+    "check:source": "npm run typecheck && node tools/check-source.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/three": "0.180.0",
+    "esbuild": "0.27.7",
+    "fflate": "0.8.4",
+    "playwright": "1.66.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "^7.3.1"
+  }
+}

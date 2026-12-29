@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1628">
+  <meta name="description" content="The road home is under the sea. Drag the moon to uncover it and guide a keeper and a stranded dog home in this browser game.">
+  <title>Borrow the Moon</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #0b1628; color: #fff5dc; font-family: Georgia, 'Times New Roman', serif }
+    main {
+      position: relative;
+      isolation: isolate;
+      min-height: 330px;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      container-type: size;
+    }
+    .scene {
+      position: absolute;
+      z-index: -2;
+      top: 0;
+      width: max(100cqw, 177.778cqh);
+      aspect-ratio: 16/9;
+      left: 31%;
+      transform: translateX(-31%);
+    }
+    img { display: block; width: 100%; height: 100%; object-fit: cover }
+    .scene::before, .scene::after {
+      content: '';
+      position: absolute;
+      translate: -50% -50%;
+      pointer-events: none;
+      aspect-ratio: 1;
+      mix-blend-mode: screen;
+    }
+    .scene::before {
+      top: 17%;
+      left: 45%;
+      width: 23%;
+      background: radial-gradient(closest-side, transparent 36%, #fae4ff1c 53%, transparent);
+    }
+    .scene::after {
+      top: 61.5%;
+      left: 49.1%;
+      width: var(--glow, 10%);
+      background: radial-gradient(closest-side, #ffdd75 1%, #fd932d9e 10%, #fc751829 44%, transparent);
+    }
+    .shade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 36% 56% at 14% 52%, #08132bd9, #09132a90 52%, transparent 96%),
+        radial-gradient(ellipse 21% 14% at 25% 65%, #07132a80, transparent),
+        linear-gradient(90deg, #081326d6, #0b13293b 32%, transparent 48%),
+        linear-gradient(0deg, #040f20a6, transparent 25%, transparent 87%, #030f231f);
+    }
+    section {
+      position: absolute;
+      left: 24%;
+      top: 51%;
+      translate: -50% -50%;
+      width: min(38cqw, 73cqh);
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    h1 { margin: 0; width: 100% }
+    .lettering { display: block; width: 100%; filter: drop-shadow(0 3px 12px #02091670) }
+    p {
+      margin: clamp(11px, 3cqh, 44px) 0 clamp(18px, 4.6cqh, 65px);
+      font-size: clamp(16px, min(1.65cqw, 3.15cqh), 36px);
+      font-style: italic;
+      line-height: 1.3;
+      color: #fff3de;
+      text-shadow: 0 1px 5px #06101b, 0 0 20px #071123;
+      text-wrap: balance;
+    }
+    a {
+      --edge: 8px;
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .92em;
+      min-height: 48px;
+      min-width: 9em;
+      padding: .76em 1.6em;
+      color: #1e2432;
+      text-decoration: none;
+      font-size: clamp(16px, min(1.45cqw, 2.7cqh), 32px);
+      line-height: 1;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-weight: bold;
+      box-shadow: 0 5px 30px #00091b66;
+    }
+    a::before, .bevel, a::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(166deg, #ffefca 5%, #ecc581 61%, #d79b50);
+      clip-path: polygon(var(--edge) 0, calc(100% - var(--edge)) 0, 100% var(--edge),
+        100% calc(100% - var(--edge)), calc(100% - var(--edge)) 100%, var(--edge) 100%,
+        0 calc(100% - var(--edge)), 0 var(--edge));
+    }
+    .bevel {
+      --edge: 6px;
+      inset: 3px;
+      background: #9b6e3c;
+    }
+    a::after {
+      --edge: 5.5px;
+      inset: 4px;
+      background: linear-gradient(175deg, #ffedc0 16%, #f6cf89 80%, #f4be74);
+    }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 6px }
+    a:is(:hover, :focus-visible)::after { background: #ffebbb }
+    a:active { transform: translateY(1px) }
+    a svg { width: 1.6em; height: .9em }
+    @media (min-aspect-ratio: 17/10) {
+      section { left: 22.5%; width: min(36cqw, 71cqh) }
+    }
+    @media (min-aspect-ratio: 2/1) { .scene { top: -2cqh } }
+    @media (min-aspect-ratio: 5/2) {
+      section { left: 25%; width: 73cqh }
+      .scene {
+        width: 245cqh;
+        left: 58%;
+        transform: translateX(-50%);
+        mask-image: linear-gradient(90deg, transparent, black 21%, black 94%, transparent);
+      }
+      .shade { background: linear-gradient(90deg, #0b1628 10%, transparent 50%, transparent 88%, #0b1628) }
+    }
+    @media (max-aspect-ratio: 7/5) {
+      section { width: 42cqw; left: 25.5% }
+      p { font-size: clamp(16px, 1.98cqw, 34px) }
+      a { font-size: clamp(16px, 1.8cqw, 30px) }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      main { min-height: 520px }
+      .scene { width: 140.445cqh; left: 50%; transform: translateX(-46%); top: 0 }
+      .shade {
+        background:
+          linear-gradient(0deg, #0b1628 21%, #08162ae6 27%, #091528ad 39%, transparent 49%),
+          radial-gradient(ellipse 75% 57% at 50% 35%, transparent 59%, #0612248c);
+      }
+      section {
+        width: min(80cqw, 42cqh);
+        left: 50%;
+        top: auto;
+        bottom: max(5cqh, calc(env(safe-area-inset-bottom) + 12px));
+        translate: -50% 0;
+      }
+      p { margin: 1.7cqh -10% 2.7cqh; font-size: clamp(16px, 2.35cqh, 28px) }
+      a { font-size: clamp(16px, 2.25cqh, 26px) }
+    }
+    @media (max-aspect-ratio: 2/3) {
+      .scene { width: max(100cqw, 57.2cqh); aspect-ratio: 20/29; top: -3cqh; transform: translateX(-50%) }
+      .scene::before { left: 59%; top: 16%; width: 45% }
+      .scene::after { left: 45%; top: 68.2%; --glow: 20% }
+      .shade {
+        background:
+          linear-gradient(0deg, #0b1628 21%, #0a172be6 26%, #081326c4 35%, transparent 44%),
+          radial-gradient(ellipse 81% 52% at 50% 35%, transparent 62%, #06122480);
+      }
+      section { width: min(80cqw, 37cqh); bottom: max(5cqh, calc(env(safe-area-inset-bottom) + 10px)) }
+    }
+    @media (min-aspect-ratio: 4/7) and (max-aspect-ratio: 2/3) {
+      .scene { top: calc(40cqh - 75cqw) }
+    }
+    @media (max-height: 640px) and (max-aspect-ratio: 1/1) {
+      section { bottom: max(4cqh, env(safe-area-inset-bottom)) }
+      p { margin: 1.25cqh -15% 2.1cqh }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .scene::after { animation: lamp 3.1s ease-in-out infinite alternate; transition: scale .8s }
+      a svg { transition: transform .32s ease }
+      a:is(:hover, :focus-visible) svg { transform: translateX(.3em) }
+      section:has(a:is(:hover, :focus-visible)) ~ .scene::after { scale: 1.45 }
+      @keyframes lamp {
+        0%, 31%, 64% { opacity: .55 }
+        27%, 67%, 100% { opacity: .95 }
+        46%, 87% { opacity: .74 }
+      }
+    }
+    @media (forced-colors: active) {
+      a { border: 2px solid LinkText }
+      .lettering { background: #081326; forced-color-adjust: none }
+    }
+    #moon .repository {
+      --target: clamp(44px, 5.7cqh, 52px);
+      position: absolute;
+      top: max(2.65cqh, calc(env(safe-area-inset-top) + 6px));
+      right: max(2.55cqw, calc(env(safe-area-inset-right) + 6px));
+      width: var(--target);
+      height: var(--target);
+      min-height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, #0b1628c4 58%, transparent);
+    }
+    #moon .repository svg { width: 68%; height: 68%; transition: none; transform: none }
+    #moon .repository:is(:hover, :focus-visible) {
+      background: #0b1628ed;
+      box-shadow: inset 0 0 0 1px #edcc95;
+    }
+    #moon .repository:focus-visible { outline: 2px solid white; outline-offset: 2px }
+    #moon .repository:active { transform: none; background: #294158 }
+    @media (forced-colors: active) {
+      #moon .repository:any-link {
+        forced-color-adjust: none;
+        background: Canvas;
+        border: 1px solid LinkText;
+        box-shadow: none;
+      }
+      #moon .repository path { fill: LinkText }
+      #moon .repository:focus-visible { outline-color: Highlight }
+      #moon .repository:is(:hover, :active) { background: Highlight }
+      #moon .repository:is(:hover, :active) path { fill: HighlightText }
+    }
+  </style>
+  <link rel="stylesheet" href="./study.css">
+  <script defer src="./study.js"></script>
+  <link rel="stylesheet" href="./highlights.css">
+  <script defer src="./highlights.js"></script>
+  <link rel="stylesheet" href="./history.css">
+  <script defer src="./history.js"></script>
+</head>
+<body>
+<main id="moon">
+  <section aria-label="Start">
+    <h1 aria-label="Borrow the Moon">
+      <svg class="lettering" viewBox="0 0 660 336" aria-hidden="true" fill-rule="evenodd">
+        <defs>
+          <linearGradient id="ivory" x2="0" y2="1">
+            <stop stop-color="#fffdfa"/><stop offset=".64" stop-color="#fff0cf"/><stop offset="1" stop-color="#f0cf98"/>
+          </linearGradient>
+          <linearGradient id="pearl" x2=".12" y2="1">
+            <stop stop-color="#fff7e4"/><stop offset=".44" stop-color="#fffdf1"/><stop offset="1" stop-color="#f2cc8a"/>
+          </linearGradient>
+          <path id="small-o" d="M45 0C73 0 90 20 90 46S70 94 44 94C18 94 0 75 0 48S20 0 45 0ZM42 4C23 4 14 20 14 43C14 68 26 90 48 90C67 90 76 74 76 51C76 26 64 4 42 4Z"/>
+          <path id="r" d="M0 2H34C58 2 69 10 69 24C69 36 60 44 47 48C65 71 73 90 88 92V94C71 94 65 93 56 82L34 51H24V79Q24 90 36 90V92H0V90Q11 90 11 79V15Q11 4 0 4ZM24 6V47H31C46 47 55 40 55 26C55 12 46 6 32 6Z"/>
+          <path id="line" d="M56 135C110 135 133 123 171 124S225 137 254 136Q236 144 211 138C160 124 149 136 56 135Z"/>
+          <path id="star" d="M0-15Q1-2 9 0Q1 1 0 15Q-1 1-9 0Q-1-2 0-15Z"/>
+        </defs>
+        <g transform="translate(0 4)" fill="url(#ivory)">
+          <path d="M35 2H71C92 2 103 10 103 23C103 32 97 39 86 43C102 45 110 53 110 65C110 81 98 92 73 92H35V90Q46 90 46 79V15Q46 4 35 4ZM59 6V42H68C82 42 90 36 90 24S81 6 67 6ZM59 46V77C59 86 63 88 73 88C88 88 96 81 96 68C96 53 85 46 68 46Z"/>
+          <use href="#small-o" x="123"/>
+          <use href="#r" x="226"/>
+          <use href="#r" x="313"/>
+          <use href="#small-o" x="399"/>
+          <path d="M494 2H530V4C521 4 518 7 521 16L542 74L560 26L556 15Q552 4 543 4V2H578V4Q565 4 570 16L591 74L611 17Q615 4 601 4V2H631V4Q621 4 616 18L588 94H585L562 33L539 94H536L506 15Q502 4 494 4Z"/>
+        </g>
+        <g fill="#f1c481">
+          <use href="#line"/><use href="#line" transform="translate(660) scale(-1 1)"/>
+          <use href="#star" x="268" y="135"/><use href="#star" x="392" y="135"/>
+          <path d="M295 127H301L304 117L310 115L306 127H314L313 130H305L299 149C297 156 303 151 307 147L308 149C297 161 290 157 294 147L300 130H294Z"/>
+          <path d="M315 155H309L322 116C324 111 322 111 318 111L319 109L330 107L320 137Q332 122 338 127C342 131 335 142 333 149Q331 156 340 147L341 149C334 159 324 159 328 148L333 135C335 127 328 131 320 141Z"/>
+          <path d="M367 147C352 165 337 154 347 137C354 124 370 123 369 132C368 139 357 142 350 143C347 156 359 152 366 145ZM351 141C361 139 366 127 361 129Q355 130 351 141Z"/>
+        </g>
+        <g fill="url(#pearl)">
+          <path d="M2 174H42L98 291L149 174H185V177Q165 177 166 197L172 303Q173 321 191 321V324H131V321Q149 321 149 304L144 200L89 327H86L27 202L23 304Q23 321 43 321V324H0V321Q15 321 16 304L21 197Q22 177 2 177Z"/>
+          <path d="M262 171C293 171 317 186 330 209C344 186 369 171 399 171
+            C444 171 474 203 474 247C474 290 440 327 397 327
+            C366 327 343 312 330 289C316 312 291 327 261 327
+            C217 327 186 295 186 251C186 205 220 171 262 171Z
+            M258 177C226 177 210 204 210 243C210 283 230 321 266 321
+            C298 321 311 291 311 254C311 212 293 177 258 177Z
+            M394 177C362 177 349 204 349 243C349 283 366 321 402 321
+            C435 321 450 291 450 254C450 212 430 177 394 177Z
+            M330 217C332 236 335 244 344 249C335 254 332 262 330 281
+            C328 262 325 254 316 249C325 244 328 236 330 217Z"/>
+          <path d="M478 174H516L627 291V196Q627 177 605 177V174H657V177Q635 177 635 196V328H631L508 199V302Q508 321 531 321V324H479V321Q500 321 500 302V194Q491 178 478 177Z"/>
+        </g>
+      </svg>
+    </h1>
+    <p>The road home is under the sea.</p>
+    <a href="../" aria-label="Play Borrow the Moon"><span class="bevel" aria-hidden="true"></span>Play
+      <svg viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M0 9H36M26 1Q30 7 36 9Q30 11 26 17"/>
+      </svg>
+    </a>
+    <a class="jump plain" href="#sluice" aria-label="Explore the tide at the sluice">
+      Explore the tide
+      <svg width="20" height="12" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+        <path d="M1 2Q9 4 12 9Q15 4 23 2Q15 6 12 13Q9 6 1 2Z"/>
+        <path d="M12 0Q12 3 14.5 3.5Q12 4 12 7Q12 4 9.5 3.5Q12 3 12 0Z"/>
+      </svg>
+    </a>
+  </section>
+  <a class="repository plain" href="https://github.com/FunPineapple/Borrow-The-Moon" target="_blank" rel="noopener noreferrer" aria-label="Borrow the Moon on GitHub (opens in a new tab)">
+    <svg width="32" height="32" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+      <path d="M56.7937 84.9688C44.4187 83.4688 35.7 74.5625 35.7 63.0313C35.7 58.3438 37.3875 53.2813 40.2 49.9063C38.9812 46.8125 39.1687 40.25 40.575 37.5313C44.325 37.0625 49.3875 39.0313 52.3875 41.75C55.95 40.625 59.7 40.0625 64.2937 40.0625C68.8875 40.0625 72.6375 40.625 76.0125 41.6563C78.9187 39.0313 84.075 37.0625 87.825 37.5313C89.1375 40.0625 89.325 46.625 88.1062 49.8125C91.1062 53.375 92.7 58.1563 92.7 63.0313C92.7 74.5625 83.9812 83.2813 71.4187 84.875C74.6062 86.9375 76.7625 91.4375 76.7625 96.5938L76.7625 106.344C76.7625 109.156 79.1062 110.75 81.9187 109.625C98.8875 103.156 112.2 86.1875 112.2 65.1875C112.2 38.6563 90.6375 17 64.1062 17C37.575 17 16.2 38.6562 16.2 65.1875C16.2 86 29.4187 103.25 47.2312 109.719C49.7625 110.656 52.2 108.969 52.2 106.438L52.2 98.9375C50.8875 99.5 49.2 99.875 47.7 99.875C41.5125 99.875 37.8562 96.5 35.2312 90.2188C34.2 87.6875 33.075 86.1875 30.9187 85.9063C29.7937 85.8125 29.4187 85.3438 29.4187 84.7813C29.4187 83.6563 31.2937 82.8125 33.1687 82.8125C35.8875 82.8125 38.2312 84.5 40.6687 87.9688C42.5437 90.6875 44.5125 91.9063 46.8562 91.9063C49.2 91.9063 50.7 91.0625 52.8562 88.9063C54.45 87.3125 55.6687 85.9063 56.7937 84.9688Z" fill="white"/>
+    </svg>
+  </a>
+  <picture class="scene revealed" data-photo>
+    <source media="(max-aspect-ratio: 2/3)" srcset="./media/portrait.jpg">
+    <img src="./media/harbor.jpg" alt="A keeper in a yellow coat holds up a lantern at the edge of the flooded road. Moonlight falls across the water between him and the village." fetchpriority="high">
+  </picture>
+  <img data-photo class="second" data-src="./media/gate.jpg" aria-hidden="true" width="3840" height="2160" alt="Low tide has uncovered the winding stone crossing below the keeper.">
+<img data-photo class="third" data-src="./media/home.jpg" aria-hidden="true" width="3840" height="2160" alt="A dog and the keeper look up at the lit windows across the village steps.">
+
+<div class="shade"></div>
+<div data-carousel class="signals verse" aria-label="Highlights from the crossing" role="group">
+  <span class="announce" role="status" aria-atomic="true"></span>
+  <div class="inscriptions" aria-live="off" aria-atomic="true">
+    <div data-highlight class="current"><small>Plate I<span> · </span>The harbor</small><em>The moon moves the sea</em></div>
+    <div data-highlight aria-hidden="true"><small>Plate II<span> · </span>Low tide</small><em>A road emerges</em></div>
+    <div data-highlight aria-hidden="true"><small>Plate III<span> · </span>The village</small><em>A light in the window</em></div>
+  </div>
+  <div class="verse-marks">
+    <button type="button" data-pick="0" aria-label="The harbor" aria-pressed="true">
+      <svg viewBox="0 0 48 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55">
+        <g class="verse-moon">
+          <path d="M13 22A12 12 0 1 1 35 22"/>
+          <path d="M20 5Q15 16 30 21L20 23L13 21Q8 12 20 5Z" stroke="none" fill="currentColor"/>
+          <path d="M6 10Q6.6 14 10 15Q6.6 16 6 20Q5.4 16 2 15Q5.4 14 6 10ZM41 4Q41.5 8 44 8Q41.5 8 41 12Q40.5 8 38 8Q40.5 8 41 4Z" stroke="none" fill="currentColor"/>
+        </g>
+        <path d="M2 22Q7 25 13 22T24 22T35 22T46 22M8 27Q13 24 18.5 27T29.5 27T40 27M18 31Q24 33 30 31"/>
+      </svg>
+    </button>
+    <button type="button" data-pick="1" aria-label="Low tide" aria-pressed="false">
+      <svg viewBox="0 0 48 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+        <g class="verse-tide" stroke-width="1.6"><path d="M2 21q5-4 11 0t11 0t11 0t11 0M5 26q4-3 9 0m9 1q6-4 12 0t10 0M20 15Q35 10 26 7T32 2M7 17Q28 11 21 8T25 2"/><path d="M14 18l9-2 3 1M20 13l8-1M24 9h3" stroke-width="1.2"/></g></svg>
+    </button>
+    <button type="button" data-pick="2" aria-label="The village" aria-pressed="false">
+      <svg viewBox="0 0 48 34" aria-hidden="true" fill="currentColor">
+        <path d="M2 32H19V28H31V24H45" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M10 16C6 16 1 12 3 7C4 5 6 6 6 8C6 12 10 12 13 12C17 12 22 14 26 10
+          L29 6C29 3 33 2 36 3L39 6L45 6C45 9 44 11 40 11L36 11L33 16L35 20H39L40 22H32L28 17
+          L25 19L25 23H28L29 26H22L20 20L16 20L14 24L17 27L16 29H12L10 24L8 27L8 30H3L4 27L8 22Z"/>
+        <path d="M32 5L30 10Q32 13 34 10L34 6ZM37 6h1.6v1.6H37Z" fill="#0a1528"/>
+      </svg>
+    </button>
+    <button type="button" data-pause aria-label="Pause highlights" data-paused="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+        <path d="M5 3H8V17H5ZM12 3H15V17H12Z"/>
+        <path d="M5 2L17 10L5 18Z"/>
+      </svg>
+    </button>
+  </div>
+
+</div>
+
+</main>
+<article class="study" aria-labelledby="heading" id="sluice">
+  <div class="inner">
+    <div class="engraving" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 200 65" fill="none" stroke="currentColor" stroke-width="1.4">
+        <defs>
+          <path id="wash" d="M2 40q9 7 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
+          <path id="gleam" fill="currentColor" stroke="none" d="M0-9Q.8 0 6 0Q.8 0 0 9Q-.8 0-6 0Q-.8 0 0-9"/>
+        </defs>
+        <g stroke-width="1" opacity=".75">
+          <path d="M100 1v5M92.5 7l-1-4M85 10l-2-4M79 14l-4-4M74 20l-4-3M71 27l-5-1M69 34h-7M107.5 7l1-4M115 10l2-4M121 14l4-4M126 20l4-3M129 27l5-1M131 34h7"/>
+        </g>
+        <path fill="currentColor" stroke="none" d="M124 40Q111 47 103 39T91 12Q73 20 77 40Q83 35 91 40T112 40T124 40Z"/>
+        <path d="M77 39a24 24 0 1 1 46 0"/>
+        <use href="#gleam" x="43" y="22"/><use href="#gleam" x="157" y="22"/>
+        <use href="#gleam" transform="translate(64 12) scale(.45)"/><use href="#gleam" transform="translate(136 12) scale(.45)"/>
+        <use href="#wash"/><use href="#wash" transform="translate(30 9) scale(.7 1)"/><use href="#wash" transform="translate(61 17) scale(.39 1)"/>
+      </svg>
+      <i></i>
+    </div>
+    <div class="note">
+      <div class="overline">At the sluice</div>
+      <h2 id="heading">A tide<br><em>of its own.</em></h2>
+      <p>The sea has gone out, but the courtyard is still full.</p>
+    </div>
+    <figure aria-label="Water draining from the courtyard and returning">
+      <div class="rim">
+        <div class="pool">
+          <video loop muted playsinline preload="none" width="1200" height="800"
+              data-src="./media/sluice.mp4" data-poster="./media/sluice.jpg"
+              aria-label="The sluice opens and the flooded street clears. The rising tide fills it again."></video>
+          <noscript><img src="./media/sluice.jpg" loading="lazy" width="1200" height="800" alt="The closed gate holds water over the road."></noscript>
+          <span class="loop-status" role="status"></span>
+        </div>
+      </div>
+      <figcaption>
+        <button class="toggle-loop" type="button" hidden>
+          <svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1 1L15 9L1 17Z"/><path d="M2 1H6V17H2ZM10 1H14V17H10Z"/></svg>
+          <span>Play loop</span>
+        </button>
+        <button class="again" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1 5M3 4v7h7"/></svg>
+          Replay
+        </button>
+        <a class="plain gif" href="./media/sluice.gif" target="_blank" rel="noopener noreferrer" aria-label="View GIF (opens in a new tab)" title="View GIF (opens in a new tab)">View GIF</a>
+      </figcaption>
+    </figure>
+
+    <div class="detail">
+      <p>Lift the gate and the courtyard drains. Close it again and watch the tide find another way in, over the stones at both ends of the street.</p>
+      <a class="replay" href="../"><span class="bevel" aria-hidden="true"></span>Play
+        <svg viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9H36M26 1Q30 7 36 9Q30 11 26 17"/></svg>
+      </a>
+    </div>
+    <footer>
+      <a class="plain to-history" href="#history">Watch the timelapse <svg aria-hidden="true" viewBox="0 0 24 14" fill="currentColor"><path d="M1 2Q9 4 12 9Q15 4 23 2Q15 6 12 13Q9 6 1 2Z"/></svg></a>
+      <a class="plain" href="#moon">Back to the moon <svg aria-hidden="true" width="14" height="22" viewBox="0 0 14 22" stroke="currentColor" stroke-width="1.25" fill="none"><path d="M7 21V1M1 8Q6 6 7 1Q8 6 13 8"/></svg></a>
+    </footer>
+  </div>
+</article>
+<article class="chronicle" id="history" aria-labelledby="history-title">
+  <div class="series">
+    <header>
+      <svg viewBox="0 0 264 70" width="264" height="70" fill="#885126" aria-hidden="true">
+  <path d="M1 34l66-1 6 1-6 1zm262 0-66-1-6 1 6 1zM27 37l43 .6-12 .9zm210 0-43 .6 12 .9zM74 34l5-2.7 5 2.7-5 2.7zm116 0-5-2.7-5 2.7 5 2.7z"/>
+  <path fill="#183b4b" d="M110 6a10 10 0 1 0 8 15A9 9 0 0 1 110 6ZM91 18q.6 4 4 5-3.4.6-4 5-.5-4.4-4-5 3.5-1 4-5Zm66 6q.6 4 4 5-3.4.6-4 5-.6-4.4-4-5 3.4-1 4-5Z"/>
+  <path d="m140 14 36-6-36 8zm0 3 30 5-30-3zM131 7l1-6 1 6q5 2 6 5h-14q1-3 6-5ZM126 13h2v6h-2zm10 0h2v6h-2zm-14 7h20l-4 4h-12z"/>
+  <path fill="#885126" d="M129 13h6v6h-6z"/>
+  <path fill="#183b4b" fill-rule="evenodd" d="M126 25h12l3 18-9-2-9 2zm4 3v4h2v-4zm-1 7v5h2v-5zm6-9 1 14 3 1-2-15z"/>
+  <g fill="none" stroke="#885126" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M123 20v-4m18 4v-4m-17 12h16M100 54l8-4 3-4 6 1 5-4 9-1 6 2 6-1 4 4 5 1 4 4 8 2M121 52l6-7 5 1 2 4 5 2m4-6 4 6m-35 0 4-3m3 0 3-3"/>
+    <path d="m111 54 10-.7 4 .7 9-1 16 1M101 60l14-1m5 1 12-1 4 1 14-1m-40 5 14-1m14 1 11-1"/>
+  </g>
+  <path fill="#183b4b" d="m85 54 17-1 8 1-9 .8zm69 0 14-1 11 1-14 1zm-62 3 22-1 13 .8-19 1zm40 0 13-1 7 .5 13-.5-8 1.8zm-9 5 29-1 5 1-20 1zm-7 4 16-1 10 1-12 1zm-16-31 5-3 4 1 5-3-5 6q-4-3-9-1Z"/>
+</svg>
+
+      <h2 id="history-title">How the harbor <em>grew</em></h2>
+    </header>
+    <div class="preface">
+      <div class="project" role="group" aria-label="Project totals">
+        <h3>All 42 checkpoints</h3>
+        <div class="tally"><span class="grand-units">23,415,904,514</span> <span>Total tokens</span></div>
+        <div class="tally"><span class="grand-usd">$13,207.12 <small>USD</small></span> <span>Estimated API equivalent</span></div>
+      </div>
+      <div class="provenance">
+        <p class="codex" id="codex-note"><strong>Built with Codex. No API was used.</strong></p>
+        <p class="plan" id="plan-note">I was on Pro 500. Three global usage resets were issued during development.</p>
+      </div>
+    </div>
+    <div class="reel" hidden>
+      <figure class="film" aria-label="Game checkpoints">
+        <div class="emulsion">
+          <div class="negative" aria-busy="true"></div>
+          <div class="notice" role="status">Loading the first view…</div>
+        </div>
+        <figcaption class="transport">
+          <button type="button" class="run" disabled>
+            <svg width="16" height="20" aria-hidden="true" viewBox="0 0 16 20" fill="currentColor">
+              <path d="M1 1L16 10L1 19Z"/><path d="M1 2H6V18H1ZM10 2H15V18H10Z"/>
+            </svg>
+            <span>Play timelapse</span>
+          </button>
+          <button type="button" class="back" disabled aria-label="Previous checkpoint" title="Previous checkpoint">
+            <svg width="27" height="19" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M30 10H2M12 1Q8 8 2 10Q8 12 12 19"/></svg>
+          </button>
+          <div class="scale">
+            <input disabled type="range" min="1" max="2" value="1" step="1" aria-label="Checkpoint" aria-describedby="codex-note plan-note">
+          </div>
+          <button type="button" class="next" disabled aria-label="Next checkpoint" title="Next checkpoint">
+            <svg width="27" height="19" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10H30M20 1Q24 8 30 10Q24 12 20 19"/></svg>
+          </button>
+        </figcaption>
+      </figure>
+      <div class="ledger">
+        <div class="chapter-number">Checkpoint <span class="number"></span><i> of </i><span class="count"></span></div>
+        <h3 class="caption"></h3>
+        <div class="ledger-rule" aria-hidden="true"></div>
+        <div class="figures">
+          <div class="account">
+            <div class="field">Tokens so far</div>
+            <span class="total">—</span>
+            <span class="cached"></span>
+          </div>
+          <div class="equivalent" role="group" aria-labelledby="comparison-title" aria-describedby="codex-note plan-note">
+            <div class="field" id="comparison-title">Est. API equivalent</div>
+            <div class="money"><span class="estimate">—</span> <small>USD</small></div>
+            <div class="change"><span class="since-label"></span> <span class="since"></span></div>
+          </div>
+        </div>
+
+        <button type="button" class="retry" hidden>Try again</button>
+        <span class="announce" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+    <details class="method">
+      <summary>How we estimated the API equivalent</summary>
+      <div class="calculation">
+        <p class="basis">This project used Codex and never used the API. These estimates show what the recorded tokens would have cost at standard GPT‑6.3 Astra API rates on December 28, 2026. They do not represent money spent.</p>
+        <div class="breakdown" hidden>
+          <table>
+            <caption>Through checkpoint <span class="through">—</span></caption>
+            <thead><tr><th scope="col">Token type</th><th scope="col">Tokens</th><th scope="col">Est. USD</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cached input</th><td class="cache-units">—</td><td class="cache-usd">—</td></tr>
+              <tr><th scope="row">Uncached input</th><td class="input-units">—</td><td class="input-usd">—</td></tr>
+              <tr><th scope="row">Output</th><td class="output-units">—</td><td class="output-usd">—</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td class="sum-units">—</td><td class="sum-usd">—</td></tr></tfoot>
+          </table>
+          <p>Cached input counts once at the lower rate. Each amount is rounded separately to the nearest cent, so the rows may differ from the total by one cent.</p>
+        </div>
+        <div class="rates">
+          <table>
+            <caption>USD per million tokens</caption>
+            <thead><tr><th scope="col">Token type</th><th scope="col">Standard</th><th scope="col">Long input</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cached input</th><td>$0.40</td><td>$0.80</td></tr>
+              <tr><th scope="row">Uncached input</th><td>$8</td><td>$16</td></tr>
+              <tr><th scope="row">Output</th><td>$40</td><td>$60</td></tr>
+            </tbody>
+          </table>
+          <p>Above 272,000 input tokens in one request, including cached input, the long-input rates apply to the whole request.</p>
+        </div>
+        <p class="context"></p>
+        <p class="assumptions">The estimate for this stage covers only the work since the previous checkpoint. It assumes the same cache hits and excludes paid cache writes, tool charges, premium modes, discounts and subscription fees.</p>
+      </div>
+    </details>
+    <noscript>
+
+      <p class="plan">Enable JavaScript to play the timelapse.</p>
+    </noscript>
+    <footer>
+      <span>Built with GPT‑6.3 Astra</span>
+      <a class="replay" href="../"><span class="bevel" aria-hidden="true"></span>Play
+        <svg viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9H36M26 1Q30 7 36 9Q30 11 26 17"/></svg>
+      </a>
+      <a class="plain" href="#moon">Back to the moon <svg aria-hidden="true" width="14" height="22" viewBox="0 0 14 22" stroke="currentColor" stroke-width="1.25" fill="none"><path d="M7 21V1M1 8Q6 6 7 1Q8 6 13 8"/></svg></a>
+    </footer>
+  </div>
+</article>
+
+</body>
+</html>
